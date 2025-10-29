@@ -1,0 +1,80 @@
+{
+  "name": "@wix/channelsight",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "author": {
+    "name": "dianasaker",
+    "email": "dianasa@wix.com"
+  },
+  "scripts": {
+    "start": "yoshi-flow-editor start",
+    "build": "yoshi-flow-editor build && yarn storybook:build && janet-build",
+    "lint": "yoshi-flow-editor lint",
+    "test": "yarn test:unit && yarn test:sled",
+    "test:sled": "sled-test-runner remote",
+    "test:sled:local": "sled-test-runner local",
+    "test:unit": "yoshi-flow-editor test",
+    "storybook:start": "yoshi-flow-editor storybook start",
+    "storybook:build": "yoshi-flow-editor storybook build",
+    "storybook:deploy": "janet deploy --ci",
+    "add": "yoshi-flow-editor add"
+  },
+  "lint-staged": {
+    "*.{js,ts,tsx}": "yarn lint --fix"
+  },
+  "jest": {
+    "preset": "@wix/yoshi-flow-editor"
+  },
+  "dependencies": {
+    "@wix/tpa-settings": "^2.2.130",
+    "@wix/wix-base-ui": "^4.6.0",
+    "react": "~18.2.0",
+    "react-dom": "~18.2.0",
+    "wix-ui-tpa": "^3.4.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^5.11.9",
+    "@testing-library/react": "^14.0.0",
+    "@types/jest": "^27.4.0",
+    "@types/react": "^18.2.15",
+    "@types/react-dom": "^18.2.7",
+    "@wix/janet-build": "^1.0.6",
+    "@wix/janet-dev-server": "^1.16.19",
+    "@wix/perfer-sled": "^1.0.0",
+    "@wix/perfer-viewer-utils": "^1.0.0",
+    "@wix/sled-test-runner": "^2.0.0",
+    "@wix/yoshi-flow-editor": "^6.130.0",
+    "@wix/yoshi-storybook-dependencies": "^6.0.0",
+    "lodash": "^4.17.11",
+    "typescript": "~4.7.0"
+  },
+  "perfer": {
+    "preset": "@wix/yoshi-flow-editor/perfer-preset"
+  },
+  "wix": {
+    "artifact": {
+      "groupId": "com.wixpress",
+      "artifactId": "channelsight",
+      "targets": {
+        "static": true
+      }
+    },
+    "validations": {
+      "postDependenciesBuild": [
+        "lint",
+        "test:unit"
+      ],
+      "postBuild": [
+        "storybook:deploy",
+        "test:sled"
+      ]
+    },
+    "framework": {
+      "type": "yoshi-flow-app"
+    }
+  },
+  "wallaby": {
+    "autoDetect": true
+  }
+}

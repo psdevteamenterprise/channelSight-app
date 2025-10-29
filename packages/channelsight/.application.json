@@ -1,0 +1,18 @@
+{
+  "appDefinitionId": "55364542-2a16-422a-9315-81bd3f2d70dc",
+  "appName": "channelsight",
+  "sled": {
+    "testUserEmail": "wixqatest.yoshi@gmail.com"
+  },
+  "sentry": {
+    "DSN": "https://5f2b2d0be37047aab517ea6780ecfd53@sentry.wixpress.com/6301",
+    "projectName": "channelsight",
+    "teamName": "psdevteam",
+    "webPage": "https://sentry.wixpress.com/sentry/channelsight",
+    "errorMonitor": true
+  },
+ "experiments": {
+    "scopes": ["test"],
+    "centralized": true
+  }
+}

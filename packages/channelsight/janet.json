@@ -1,0 +1,6 @@
+{
+  "name": "channelsight-storybook",
+  "rootDir": "storybook-static",
+  "files": ["*"],
+  "exposure": ["bo"]
+}
